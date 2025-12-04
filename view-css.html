@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>View — Site CSS</title>
+
+  <!-- page viewer styling -->
+  <link rel="stylesheet" href="code-style.css">
+</head>
+<body>
+
+  <header class="code-header">
+    <a href="index.html" class="back-link">← Back</a>
+    <h1>Stylesheet (CSS)</h1>
+    <p class="hint">Loaded from <code>css/style.css</code></p>
+  </header>
+
+  <main class="code-main">
+    <pre id="code-block" class="code"><code>// loading…</code></pre>
+  </main>
+
+  <footer class="code-foot">Tip: open with Live Server for best results.</footer>
+
+  <!-- tiny JS to fetch the raw CSS and display it safely -->
+  <script>
+    (async function(){
+      try {
+        const res = await fetch('css/style.css');
+        if (!res.ok) throw new Error(res.status + ' ' + res.statusText);
+        const text = await res.text();
+
+        // place into pre as raw text (so CSS shows)
+        const pre = document.getElementById('code-block');
+        pre.textContent = text;
+      } catch (err) {
+        document.getElementById('code-block').textContent =
+          'Error loading file: ' + err.message + '\\n\\nTip: run Live Server (or serve files via HTTP).';
+      }
+    })();
+  </script>
+</body>
+</html>

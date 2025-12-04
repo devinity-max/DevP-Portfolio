@@ -1,0 +1,80 @@
+/* css/code-style.css - neon code viewer for HTML/CSS pages */
+:root{
+  --bg: #050507;
+  --panel: rgba(4,8,14,0.85);
+  --accent: #00eaff;
+  --muted: #88b7c7;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, "Roboto Mono", monospace;
+  background: linear-gradient(180deg, #02020a, #01030a);
+  color: var(--muted);
+}
+
+.code-header{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  padding:24px 28px;
+  border-bottom:1px solid rgba(255,255,255,0.03);
+}
+
+.back-link{
+  color:var(--accent);
+  text-decoration:none;
+  font-weight:700;
+  padding:6px 10px;
+  border:1px solid rgba(0,234,255,0.12);
+  border-radius:8px;
+}
+
+.code-header h1{
+  margin:0;
+  color:#e6fbff;
+  font-size:1.2rem;
+  letter-spacing:1px;
+}
+
+.code-header .hint{
+  margin-left:auto;
+  color:var(--muted);
+  font-size:0.85rem;
+}
+
+.code-main{
+  padding:28px;
+  display:flex;
+  justify-content:center;
+}
+
+.code{
+  width: min(1200px, 96%);
+  background: var(--panel);
+  border-radius:12px;
+  padding:20px;
+  border:1px solid rgba(0,234,255,0.06);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6), 0 0 40px rgba(0,234,255,0.02) inset;
+  overflow:auto;
+  max-height: calc(100vh - 200px);
+  font-size: 0.92rem;
+  line-height:1.5;
+  color: #dffaff;
+  white-space: pre;
+  tab-size: 2;
+}
+
+/* subtle neon glow for selected lines (optional) */
+.code::selection {
+  background: rgba(0,234,255,0.12);
+}
+
+/* footer */
+.code-foot {
+  text-align:center;
+  padding:20px 0 40px;
+  color:var(--muted);
+  font-size:0.9rem;
+}
